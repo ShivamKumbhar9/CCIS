@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Feed</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome, {{ username }}!</h2>
+        <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+
+        <form method="POST" action="{{ url_for('feed') }}" class="post-form">
+            <textarea name="content" placeholder="Share your thoughts..." required></textarea><br>
+            <button type="submit">Post</button>
+        </form>
+
+        <h3>Recent Posts</h3>
+        {% for post in posts %}
+            <div class="post-item">
+                <strong>{{ post['username'] }}</strong> ({{ post['timestamp'] }}): 
+                <p>{{ post['content'] }}</p>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
